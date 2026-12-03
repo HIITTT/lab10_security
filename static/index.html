@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ЛР8 · Навчальний магазин</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --bg:#20232f; --card:#292c3d; --edge:#434a63; --text:#e9edf4; --muted:#a6afc2; --green:#4cc18e; --yellow:#ffd54a; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 system-ui, Arial, sans-serif; }
+  main { max-width:860px; margin:0 auto; padding:24px 16px 48px; }
+  h1 { font-size:22px; margin:0 0 4px; }
+  h2 { font-size:16px; margin:0 0 12px; color:var(--green); }
+  .note { color:var(--muted); font-size:13px; margin:0 0 20px; }
+  section { background:var(--card); border:1px solid var(--edge); border-radius:8px; padding:16px; margin:0 0 16px; }
+  label { display:block; font-size:13px; color:var(--muted); margin:8px 0 4px; }
+  input, textarea { width:100%; padding:8px; border-radius:6px; border:1px solid var(--edge); background:var(--bg); color:var(--text); font:inherit; }
+  textarea { font:12px/1.4 ui-monospace, Menlo, Consolas, monospace; resize:vertical; }
+  button { margin:12px 8px 0 0; padding:8px 14px; border:1px solid var(--green); border-radius:6px; background:transparent; color:var(--green); font:inherit; cursor:pointer; }
+  button:hover { background:rgba(76,193,142,.12); }
+  .row { display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:0 12px; }
+  ul { list-style:none; padding:0; margin:0; }
+  li { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:8px 0; border-bottom:1px solid var(--edge); }
+  li button { margin:0; }
+  pre { margin:12px 0 0; padding:12px; background:var(--bg); border-radius:6px; overflow-x:auto; font-size:12px; }
+  #status { min-height:20px; color:var(--yellow); font-size:13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Навчальний магазин · ЛР8</h1>
+  <p class="note">Навмисно вразливий стенд для лабораторної роботи. Працює лише на вашому комп'ютері.</p>
+  <p id="status" role="status"></p>
+
+  <div id="auth">
+    <section>
+      <h2>Вхід або реєстрація</h2>
+      <div class="row">
+        <div><label for="username">Логін</label><input id="username" autocomplete="username"></div>
+        <div><label for="password">Пароль (від 8 символів)</label><input id="password" type="password" autocomplete="current-password"></div>
+      </div>
+      <button id="btn-login">Увійти</button>
+      <button id="btn-register">Зареєструватися</button>
+    </section>
+  </div>
+
+  <div id="app" hidden>
+    <section>
+      <h2>Ви увійшли як <span id="who"></span></h2>
+      <label for="token">Токен — для змінної $TOKEN_A чи $TOKEN_B</label>
+      <textarea id="token" rows="3" readonly></textarea>
+      <button id="btn-copy">Копіювати токен</button>
+      <button id="btn-logout">Вийти</button>
+    </section>
+
+    <section>
+      <h2>Нове замовлення</h2>
+      <div class="row">
+        <div><label for="item">Товар</label><input id="item" value="Книга"></div>
+        <div><label for="qty">Кількість</label><input id="qty" type="number" min="1" max="100" value="1"></div>
+        <div><label for="address">Адреса</label><input id="address" value="Київ, вул. Навчальна, 1"></div>
+      </div>
+      <button id="btn-create">Створити</button>
+    </section>
+
+    <section>
+      <h2>Мої замовлення</h2>
+      <ul id="orders"></ul>
+      <pre id="details" hidden></pre>
+    </section>
+
+    <section id="admin" hidden>
+      <h2>Адміністрування</h2>
+      <ul id="users"></ul>
+    </section>
+  </div>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
