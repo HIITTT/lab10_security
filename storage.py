@@ -129,7 +129,7 @@ class Store:
                 "WHERE id IN (SELECT id FROM users_base)"
             )
             con.execute("DELETE FROM orders")
-            con.execute(f"INSERT INTO orders ({cols}) SELECT {cols} FROM orders_base")
+            con.execute("INSERT INTO orders (id, user_id, item, qty, address) ""SELECT id, user_id, item, qty, address FROM orders_base")
 
     def reset(self):
         """Видаляє всі дані разом зі схемою і створює схему заново."""
