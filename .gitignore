@@ -5,3 +5,7 @@ __pycache__/
 *.sqlite3
 *.db
 .env
+
+# Generated ZAP files
+zap.html
+zap.yaml
